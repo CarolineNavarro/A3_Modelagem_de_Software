@@ -1,19 +1,28 @@
 # Decisões de Modelagem
 
 ## 1. Identificação das entidades
-Foram adotados atributos identificadores para as entidades do sistema, com exceção de Veículo, identificado pela placa, e Mensalidade, cuja identificação depende do contrato e da competência.
 
-**Justificativa:** garantir a identificação das ocorrências e manter a coerência entre os modelos conceitual, lógico e físico.
+Foram adotados atributos identificadores para as entidades do sistema, incluindo a placa como identificador natural de Veículo. No modelo conceitual, Mensalidade foi representada como entidade fraca, cuja identificação depende da entidade Contrato e da competência (mês e ano).
+
+**Justificativa:** garantir a identificação das entidades e preservar a coerência entre os modelos conceitual, lógico e físico, respeitando as particularidades de cada nível de abstração.
 
 ## 2. Entidade fraca Mensalidade
-A entidade Mensalidade foi modelada como dependente de Contrato, sendo identificada pela combinação do contrato e da competência (mês e ano).
 
-**Justificativa:** uma mensalidade pertence a um contrato específico, e não deve haver mais de uma cobrança da mesma competência para esse contrato.
+No modelo conceitual, Mensalidade foi representada como entidade fraca, identificada pela combinação do contrato ao qual pertence e de sua competência, composta por mês e ano.
 
-## 3. Atributos compostos
-O endereço do estacionamento foi representado como atributo composto. A competência da mensalidade foi dividida em mês e ano.
+Durante a transformação para os modelos lógico e físico, optou-se pela utilização de um identificador próprio, `cod_mensalidade`, como chave primária. Entretanto, foi mantida a restrição `UNIQUE (cod_contrato, mes, ano)`, preservando a identificação conceitual e impedindo a existência de cobranças duplicadas para uma mesma competência.
 
-**Justificativa:** representar de maneira organizada as informações que possuem subdivisões relevantes.
+**Justificativa:** a adoção de uma chave primária própria simplifica a identificação e a referência aos registros de mensalidades, enquanto a restrição de unicidade mantém a integridade das cobranças e o vínculo obrigatório com o contrato.
+
+## 3. Representação dos atributos
+
+O endereço do estacionamento foi representado como atributo simples, armazenando as informações de localização em um único campo.
+
+A competência da entidade Mensalidade é determinada pela combinação dos atributos mês e ano, que constituem sua identificação parcial no modelo conceitual.
+
+O telefone do cliente foi considerado um atributo multivalorado, permitindo que um mesmo cliente possua diferentes números de contato. Na implementação lógica e física, esse atributo foi convertido na tabela `cliente_telefone`, com identificador próprio e chave estrangeira para Cliente.
+
+**Justificativa:** as decisões adotadas permitem representar as informações necessárias ao sistema, respeitando as características dos atributos e sua transformação para o modelo relacional, sem comprometer a organização e a integridade dos dados.
 
 ## 4. Associação entre clientes e veículos
 Um veículo pode existir sem cliente associado. Um cliente pode estar associado a vários veículos, enquanto cada veículo pode estar associado a, no máximo, um cliente no cadastro.
@@ -70,8 +79,30 @@ A disponibilidade será calculada pela diferença entre a capacidade máxima cad
 
 **Decisão adotada:** Foi definido que cada tarifa possuirá um período de vigência, determinado pelas datas de início e término. Quando o campo `fim_vigencia` apresentar valor `NULL`, será considerado que a tarifa permanece ativa, sem data de encerramento previamente estabelecida.
 
-**Justificativa:** Essa abordagem permite registrar o histórico de alterações tarifárias e identificar corretamente o valor aplicável a cada estadia, considerando a data em que ocorreu a entrada do veículo no estacionamento. A utilização de um término de vigência nulo também evita a necessidade de atualizações constantes enquanto a tarifa permanecer em vigor, mantendo a flexibilidade do sistema.
+**Justificativa:** Essa abordagem permite registrar o histórico de alterações tarifárias e identificar corretamente o valor aplicável a cada estadia, considerando a data de entrada do veículo. A utilização de um término de vigência nulo também permite representar tarifas com validade indeterminada.
 
-**Critério de interpretação das datas:** As datas de início e término da vigência são consideradas inclusivas. Assim, uma tarifa será considerada válida desde sua data de início até sua data de término, incluindo ambas. Quando `fim_vigencia` for `NULL`, entende-se que sua validade permanece indeterminada, até que seja estabelecido um encerramento.
+**Critério de interpretação das datas:** A data de início da vigência é considerada inclusiva, enquanto a data de término é exclusiva. Dessa forma, uma tarifa com vigência de 01/01/2024 até 01/01/2025 será válida até 31/12/2024. Esse critério permite estabelecer períodos consecutivos sem sobreposição nas datas de transição.
 
+**Controle de sobreposição:** Foi definido que as vigências das tarifas não deverão apresentar sobreposição, garantindo a existência de uma única tarifa aplicável em cada data. Essa condição será respeitada nos dados de teste e poderá ser verificada por consultas de auditoria, não sendo integralmente bloqueada pelas restrições do modelo físico.
 
+### Decisão RN10 – Formas de pagamento
+
+**Decisão adotada:** As formas de pagamento foram representadas como um atributo da entidade Pagamento, utilizando uma restrição `CHECK` para limitar os valores permitidos a Dinheiro, Débito, Crédito e PIX.
+
+**Justificativa:** Como as formas de pagamento são previamente definidas e não possuem atributos adicionais, optou-se por não criar uma entidade específica, simplificando a estrutura e preservando a normalização do banco de dados.
+
+---
+
+### Decisão RN13 – Identificação e unicidade das mensalidades
+
+**Decisão adotada:** Cada mensalidade possui um identificador próprio (`cod_mensalidade`) e está vinculada obrigatoriamente a um contrato. A combinação de contrato, mês e ano deve ser única.
+
+**Justificativa:** Essa estrutura permite identificar individualmente as mensalidades e impede a duplicidade de cobranças referentes à mesma competência, mantendo a relação com a entidade Contrato.
+
+---
+
+### Decisão RN05 e RN14 – Verificação das restrições temporais
+
+**Decisão adotada:** A existência de múltiplas estadias abertas para o mesmo veículo e a sobreposição de vigências contratuais serão verificadas por meio de consultas SQL de auditoria.
+
+**Justificativa:** Conforme previsto no enunciado, essas restrições devem ser verificáveis pelo modelo, não sendo obrigatório seu bloqueio automático. As consultas 16 e 17 foram desenvolvidas para identificar possíveis inconsistências e deverão retornar resultados vazios quando os dados estiverem corretos.
