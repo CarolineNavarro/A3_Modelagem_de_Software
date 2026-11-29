@@ -184,7 +184,9 @@ O projeto contempla **17 consultas SQL obrigatórias**, organizadas em quatro n�
 - **Junções:** consultas envolvendo relacionamentos entre tabelas.
 - **Avançado:** cálculos de tarifas, disponibilidade e auditoria de integridade.
 
-As consultas estão disponíveis em `sql/03-consultas.sql`, acompanhadas de seus respectivos resultados esperados.
+As consultas estão disponíveis em `sql/03-consultas.sql`.
+
+**Segue seus respectivos resultados esperados:**
 
 ### 01 | Quais veículos estão no estacionamento agora (entrada sem saída)? Mostre placa e horário de entrada, do mais antigo ao mais recente.
 
