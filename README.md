@@ -84,25 +84,27 @@ A3_Modelagem_de_Software/
 
 ## Modelagem do Banco de Dados
 
-O desenvolvimento está dividido em três etapas de modelagem.
-
 ### 1. Modelo Conceitual
 
 Representa as entidades, seus atributos, relacionamentos e cardinalidades, descrevendo as regras de negócio independentemente da implementação.
 
-**Diagrama Conceitual:** [DER_ESTACIONAMENTO.jpg](./docs/01-conceitual/DER_ESTACIONAMENTO.jpg)
+- **Diagrama Conceitual:** [DER_ESTACIONAMENTO.jpg](./docs/01-conceitual/DER_ESTACIONAMENTO.jpg)
+- **Descrição:** [Descrição do Modelo Conceitual](./docs/01-conceitual/Descri%C3%A7%C3%A3o%20DER.md)
 
 ### 2. Modelo Lógico
 
 Apresenta a estrutura relacional do banco de dados, incluindo tabelas, atributos, chaves primárias e estrangeiras.
 
-**Diagrama Lógico:** [LOGICO_ESTACIONAMENTO.png](./docs/02-logico/LOGICO_ESTACIONAMENTO.png)
+- **Diagrama Lógico:** [LOGICO_ESTACIONAMENTO.png](./docs/02-logico/LOGICO_ESTACIONAMENTO.png)
+- **Descrição:** [Descrição do Modelo Lógico](./docs/02-logico/Descri%C3%A7%C3%A3o%20Modelo%20L%C3%B3gico.md)
+- **Esquema Relacional:** [esquema-relacional.md](./docs/02-logico/esquema-relacional.md)
 
 ### 3. Modelo Físico
 
 Implementa a estrutura definida no modelo lógico utilizando SQLite, com tipos de dados, restrições de integridade e índices.
 
-**Modelo Físico:** [Descrição do Modelo Físico](./docs/03-fisico/descricao-modelo-fisico.md)
+- **Descrição:** [Descrição do Modelo Físico](./docs/03-fisico/descricao-modelo-fisico.md)
+- **Script SQL:** [01-schema.sql](./sql/01-schema.sql)
 
 ---
 
@@ -167,9 +169,7 @@ Após a criação do banco:
 
 O banco de dados foi projetado considerando as **15 regras de negócio (RN01 a RN15)** estabelecidas no enunciado da atividade.
 
-As decisões tomadas durante a modelagem, especialmente nos pontos em que o enunciado permite diferentes interpretações, são documentadas no arquivo:
-
-`docs/decisoes.md`
+As decisões tomadas durante a modelagem, especialmente nos pontos em que o enunciado permite diferentes interpretações, são documentadas no arquivo: [Decisões de Modelagem](./docs/decisoes.md).
 
 Cada decisão deve conter sua descrição e justificativa, garantindo transparência e coerência entre os modelos conceitual, lógico e físico.
 
@@ -404,23 +404,25 @@ As consultas estão disponíveis em `sql/03-consultas.sql`.
 |---|---|
 |  |  |
 
+**Resultado:** Nenhum registro retornado (0 linhas).
+
 ### 17 | Auditoria: quais contratos do mesmo veículo têm períodos sobrepostos? (deve retornar vazio)
 
 | placa | contrato_1 | inicio_1 | fim_1 | contrato_2 | inicio_2 | fim_2 |
 |---|---|---|---|---|---|---|
 |  |  |  |  |  |  |  | 
 
+**Resultado:** Nenhum registro retornado (0 linhas).
+
 ---
 
 ## Licença
 
-Copyright (c) 2026 Prof. Marcelo Amorim e colaboradores
+O código-fonte e a documentação desenvolvidos pelo grupo neste projeto estão disponibilizados sob a **Licença MIT**, permitindo sua utilização, modificação e distribuição, desde que sejam preservados os avisos de direitos autorais e as condições da licença.
 
-É concedida permissão, gratuitamente, a qualquer pessoa que obtenha uma cópia deste software e dos arquivos de documentação associados (o "Software"), para lidar com o Software sem restrições, incluindo, sem limitação, os direitos de usar, copiar, modificar, mesclar, publicar, distribuir, sublicenciar e/ou vender cópias do Software, e permitir que as pessoas a quem o Software é fornecido o façam, sujeito às seguintes condições:
+O arquivo `00-base-fornecida.sql`, disponibilizado pelo professor Marcelo Amorim para fins acadêmicos, mantém sua atribuição original e está sujeito às condições de utilização definidas pelo seu autor.
 
-O aviso de copyright acima e este aviso de permissão devem ser incluídos em todas as cópias ou partes substanciais do Software.
-
-O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU IMPLÍCITA, INCLUINDO, MAS NÃO SE LIMITANDO ÀS GARANTIAS DE COMERCIALIZAÇÃO, ADEQUAÇÃO A UM DETERMINAÇÃO ESPECÍFICO E NÃO INFRAÇÃO. EM NENHUM CASO OS AUTORES OU DETENTORES DE COPYRIGHT SERÃO RESPONSÁVEIS POR QUALQUER REIVINDICAÇÃO, DANOS OU OUTRA RESPONSABILIDADE, SEJA EM AÇÃO DE CONTRATO, ILÍCITO OU DE OUTRA FORMA, DECORRENTE DE, FORA DE OU EM CONEXÃO COM O SOFTWARE OU O USO OU OUTRAS NEGOCIAÇÕES NO SOFTWARE.
+Para mais informações, consulte o arquivo [LICENSE](./LICENSE).
 
 ---
 
