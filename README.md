@@ -102,7 +102,7 @@ Apresenta a estrutura relacional do banco de dados, incluindo tabelas, atributos
 
 Implementa a estrutura definida no modelo lógico utilizando SQLite, com tipos de dados, restrições de integridade e índices.
 
-**Modelo Físico:** [Descrição Modelo Físico.md](./docs/03-fisico/Descrição Modelo Físico.md)
+**Modelo Físico:** [Descrição_Modelo_Físico.md](./docs/03-fisico/Descrição_Modelo_Físico.md)
 
 ---
 
